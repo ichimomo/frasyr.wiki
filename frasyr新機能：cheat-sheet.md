@@ -10,3 +10,4 @@ res_vpa2$naa <- res_vpa2$naa*1.2
 plot_vpa(list(res_vpa, res_vpa2))
 ```
 
+![vpa_plot example](wiki/images/plot_vpa_example.png)
