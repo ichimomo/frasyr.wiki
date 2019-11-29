@@ -4,9 +4,14 @@
 複数のVPA結果の比較
 
 `
+
 data(res_vpa)
+
 res_vpa2 <- res_vpa
+
 res_vpa2$naa <- res_vpa2$naa*1.2
+
 plot_vpa(list(res_vpa, res_vpa2))
+
 `
 
