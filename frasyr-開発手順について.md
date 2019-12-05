@@ -50,7 +50,7 @@ To https://github.com/ichimomo/frasyr.git
 
 git fetch origin dev
 
-手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。ここでdevを省略してgit fetch originのみとすると、リポジトリにある全てのブランチを引っ張ってきます。
+手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。ここでdevを省略してgit fetch originのみとすると、ichimomo/frasyrリポジトリにある全てのブランチを引っ張ってきます。
 
 git merge origin/dev
 
