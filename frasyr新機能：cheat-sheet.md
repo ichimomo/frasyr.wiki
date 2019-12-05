@@ -11,11 +11,33 @@ plot_vpa(list(res_vpa, res_vpa2))
 ```
 <img src="https://github.com/ichimomo/frasyr/wiki/img/plot_vpa_example.png" width="600pt">
 
-## compare_MSY
-複数のMSY推定結果の比較
+## compare_eq_stat
+平衡状態における各種統計量のx軸,y軸上へのプロット
 
 ```
-data(res_MSY)
-compare_MSY(list(res_MSY, res_MSY))
+data(res_MSY_HSL1)
+data(res_MSY_HSL2)
+MSY_list <- tibble::lst(res_MSY_HSL1, res_MSY_HSL2)
+# 縦軸を漁獲量、横軸をFの大きさ
+g1 <- compare_eq_stat(MSY_list,x_axis_name="fmulti",y_axis_name="catch.mean")
+# 縦軸を親魚量にする
+g2 <- compare_eq_stat(MSY_list,x_axis_name="fmulti",y_axis_name="ssb.mean")
+# 縦軸を加入量
+g3 <- compare_eq_stat(MSY_list,x_axis_name="fmulti",y_axis_name="rec.mean")
+gridExtra::grid.arrange(g1,g2,g3,ncol=1)
 ```
-<img src="https://github.com/ichimomo/frasyr/wiki/img/compare_MSY_example.png" width="600pt">
+
+<img src="https://github.com/ichimomo/frasyr/wiki/img/compare_MSY_example1.png" width="600pt">
+
+## compare_MSY
+MSY管理基準値のプロット（x軸は親魚量、y軸は漁獲の強さ）
+
+```
+data(res_MSY_HSL1)
+data(res_MSY_HSL2)
+MSY_list <- tibble::lst(res_MSY_HSL1, res_MSY_HSL2)
+compare_MSY(list(res_MSY, res_MSY))
+
+```
+
+<img src="https://github.com/ichimomo/frasyr/wiki/img/compare_MSY_example2.png" width="600pt">
