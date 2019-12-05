@@ -29,7 +29,7 @@ git checkout zzz
 自分がどのブランチにいるのか確認してください。
 
 git branch
-&#42;  zzz
+&pre(*)  zzz
 
   dev
 
