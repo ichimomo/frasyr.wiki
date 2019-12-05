@@ -48,9 +48,9 @@ To https://github.com/ichimomo/frasyr.git
 
 「--set-upstream」のオプションは初回のみです。2回目以降はichimomo/frasyrリポジトリに新たな変更がある場合、手元のファイルに統合する必要があります。そのためにfetchします。
 
-git fetch origin
+git fetch origin dev
 
-手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。
+手元にデータを引っ張ってきたので、リモートにあった最新版の開発経過を取り込みます。ここでdevを省略してgit fetch originのみとすると、リポジトリにある全てのブランチを引っ張ってきます。
 
 git merge origin/dev
 
