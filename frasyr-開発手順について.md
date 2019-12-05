@@ -30,6 +30,7 @@ git checkout zzz
 
 git branch
 * zzz
+
   dev
 
 このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイル（たとえば、example.txt）をaddしてcommitします。
