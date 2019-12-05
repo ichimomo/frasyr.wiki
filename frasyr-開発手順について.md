@@ -92,6 +92,6 @@ To https://github.com/【ユーザーアカウント】/frasyr.git
 
 　　 xxxxxx..xxxxxy              dev -> dev
 
-zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr/wiki/frasyr-%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#ichimomofrasyr%E3%82%92%E6%89%8B%E5%85%83%E3%81%AEpc%E3%81%ABclone%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)の通りです。
+zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr/wiki/frasyr-%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#ichimomofrasyr%E3%82%92%E6%89%8B%E5%85%83%E3%81%AEpc%E3%81%ABclone%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)の通りです。ただし、pushする先はorigin、つまり【ユーザーアカウント】/frasyrリポジトリになります。
 
-自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
+開発結果を共有するためには、自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
