@@ -18,7 +18,15 @@ gitでfrasyrの開発に加わる場合、全ブランチ情報を手元のPCに
 
 git clone -b dev https://github.com/ichimomo/frasyr.git
 
-を行い、devブランチのファイルを手元のPCに持ってきます。さらにブランチを作成します（zzzとします）。このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
+を行い、devブランチのファイルを手元のPCに持ってきます。さらにブランチを作成します（zzzとします）。
+
+git branch zzz
+
+作ったzzzブランチに移動します。
+
+git checkout zzz
+
+このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらにichimomo/frasyrにpushする際に
 
 git push --set-upstream origin zzz
 
