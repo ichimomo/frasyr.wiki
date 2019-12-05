@@ -41,7 +41,7 @@ To https://github.com/ichimomo/frasyr.git
 git push origin
 
 だけでzzzブランチへの変更が送られます。
-githubサイトで「Compare & pull request」をクリックし、compare:zzzからbase:devに対してpull requestを出します。
+githubサイトで「Compare & pull request」をクリックし、compare:zzzからbase:devに対してpull requestを出します。（デフォルトでbase:masterになっていることに注意してください。）
 
 ## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
 ここではichimomo/frasyrを自分のgitアカウントにForkしてからcloneする方法について説明します（[概念](https://qiita.com/matsubox/items/09904e4c51e6bc267990)）。自分のgithubアカウントを所有していることが前提です。ichimomo/frasyrのgithubサイトの右上にあるForkをクリックします。すると、自分のgithubサイトにichimomo/frasyrがコピーされます。手元のPCにはForkされた自分のgithubをcloneしてファイルをコピーします。
