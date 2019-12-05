@@ -29,11 +29,8 @@ git checkout zzz
 自分がどのブランチにいるのか確認してください。
 
 git branch
-&pre(*)  zzz
 
-  dev
-
-このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイル（たとえば、example.txt）をaddしてcommitします。
+アスタリスクのついているブランチがいま作業しているブランチになります。このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイル（たとえば、example.txt）をaddしてcommitします。
 
 git add example.txt
 
