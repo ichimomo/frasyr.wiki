@@ -41,3 +41,9 @@ compare_MSY(list(res_MSY, res_MSY))
 ```
 
 <img src="https://github.com/ichimomo/frasyr/wiki/img/compare_MSY_example2.png" width="600pt">
+
+### そのほか、従来からある作図関数のリスト
+- plot.future(将来予測の結果) ; 単一の将来予測の結果をとりあえずプロットするための関数
+- plot.futures(将来予測の結果のリスト)；複数の将来予測の結果を比較するための関数
+- plot_futures(VPA結果, 将来予測の結果のリスト)；VPAの結果を示しつつ、複数の将来予測の結果を比較するための関数
+
