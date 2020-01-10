@@ -20,6 +20,8 @@ data(res_MSY_HSL2)
 MSY_list <- tibble::lst(res_MSY_HSL1, res_MSY_HSL2)
 # 縦軸を漁獲量、横軸をFの大きさ
 g1 <- compare_eq_stat(MSY_list,x_axis_name="fmulti",y_axis_name="catch.mean")
+# 縦軸を漁獲量、横軸をFの大きさ(縦軸の最大を1にそろえる)
+g1 <- compare_eq_stat(MSY_list,x_axis_name="fmulti",y_axis_name="catch.mean",is.scale=TRUE)
 # 縦軸を親魚量にする
 g2 <- compare_eq_stat(MSY_list,x_axis_name="fmulti",y_axis_name="ssb.mean")
 # 縦軸を加入量
