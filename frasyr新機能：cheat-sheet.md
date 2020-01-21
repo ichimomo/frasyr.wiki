@@ -1,5 +1,8 @@
 # fraysrで実装された新しい機能を宣伝するためのwiki
 
+## fit.SRregime
+再生産関係を複数のレジームに分ける．使い方はhelp(fit.SRregime)参照
+
 ## plot_vpa 
 複数のVPA結果の比較
 
