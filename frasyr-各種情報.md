@@ -1,4 +1,3 @@
-Welcome to the frasyr wiki!
 
 - [ブランチ運用方法](https://github.com/ichimomo/frasyr/wiki/Branch-Operation-manual)
 
