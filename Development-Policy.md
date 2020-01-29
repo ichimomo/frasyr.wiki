@@ -1,4 +1,32 @@
-# frasyrのgitを通じた開発への貢献方法
+# 開発ワークフロー（開発者向け）
+## ブランチ構成
+- master: 公開用のブランチ．いつでも動くようにしておく
+- dev：開発用ブランチ．新規変更はこちらのブランチにアップすること
+- dev - 適当なbranch名：個人の作業用ブランチ．このブランチで作業して，ある程度たまったらdevに変更をアップ
+- bug_fix: masterにすぐに反映させたい細かいバグの修正
+
+## ワークフロー
+1. 本レポジトリを直接cloneするか，自分のところにfolkしてからcloneする（下記、「frasyrのgitを通じた開発への貢献方法」に詳細があります）
+2. 自分の環境下でコードを修正
+   - インポートするパッケージの追加などは，自分の関数の近くに @import パッケージ名，または@importFrom パッケージ名 関数名として定義しておくと，checkのときにroxygen2が自動的にNAMESPACEを置き換えてくれるので，NAMESPACEは直接いじらない
+3. パッケージをビルド，テスト，インストール
+```{r}
+devtools::load_all() 
+```
+4. 2,3を繰り返してコードの修正を完了させる
+5. テストコードを走らせて確認
+```{r}
+devtools::test()
+```
+6. 仕上げ（vignetteも作り直す）
+```{r}
+devtools::check()
+```
+7. 修正した一連の変更を 個人の名前のブランチichimomoに push する
+8. Githubのウェブ上で，ichimomoからdevにpull request => merge
+9. 安定版が完成した段階でmasterも変更
+
+## frasyrのgitを通じた開発への貢献方法
 gitを通じてfrasyrの開発に貢献する方法について記します。2019/12/3現在、frasyrはichimomoの下にあります。ichimomo/frasyr(frasyrリポジトリ)には複数のブランチが存在し、パッケージとして配布されるのはgitのmasterブランチで、開発者は主としてdevブランチを利用して開発を進めます。各ブランチの運営については[ここ](https://github.com/ichimomo/frasyr/wiki/%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E9%81%8B%E7%94%A8%E6%96%B9%E6%B3%95%EF%BC%88%E6%A1%88%EF%BC%89)を参照のこと。
 
 gitでfrasyrの開発に加わる場合、全ブランチ情報を手元のPCにコピーしてくる必要があり、以下の方法を挙げます。
@@ -93,3 +121,7 @@ To https://github.com/【ユーザーアカウント】/frasyr.git
 zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr/wiki/frasyr-%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#ichimomofrasyr%E3%82%92%E6%89%8B%E5%85%83%E3%81%AEpc%E3%81%ABclone%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)の通りです。ただし、pushする先はorigin、つまり【ユーザーアカウント】/frasyrリポジトリになります。
 
 開発結果を共有するためには、自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
+
+--- 
+
+frasyr_tool群の全体説明は[こちら](https://ichimomo.github.io/main/)

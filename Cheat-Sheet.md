@@ -50,3 +50,6 @@ compare_MSY(list(res_MSY, res_MSY))
 - plot.futures(将来予測の結果のリスト)；複数の将来予測の結果を比較するための関数
 - plot_futures(VPA結果, 将来予測の結果のリスト)；VPAの結果を示しつつ、複数の将来予測の結果を比較するための関数
 
+--- 
+
+frasyr_tool群の全体説明は[こちら](https://ichimomo.github.io/main/)
