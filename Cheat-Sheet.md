@@ -1,6 +1,14 @@
-## fit.SRregime
-再生産関係を複数のレジームに分ける．使い方はhelp(fit.SRregime)参照
+# データの入出力
+## read.vpa
+- csv形式のVPAの結果のデータを将来予測や管理基準値計算に使うvpaデータに加工する
+- csvファイルのフォーマットは [こちら](vpa.csv)
 
+# パラメータ推定
+## fit.SRregime
+- 再生産関係を複数のレジームに分ける．使い方はhelp(fit.SRregime)参照
+
+
+# グラフの作成
 ## plot_vpa 
 複数のVPA結果の比較
 
@@ -44,6 +52,26 @@ compare_MSY(list(res_MSY, res_MSY))
 ```
 
 <img src="https://github.com/ichimomo/frasyr/wiki/img/compare_MSY_example2.png" width="600pt">
+
+## compare_future_performance
+短期的将来予測の結果におけるパフォーマンスを比較するグラフを出力する
+
+```
+data(res_futures) # res_future_0.8HCR and res_future_curernt がロードされる
+data(res_MSY)
+data(res_vpa)
+graph_all <- compare_future_performance(lst(res_future_0.8HCR,res_future_current),
+          res_vpa,res_MSY)
+graph_all[[1]] # 平均親魚量、目標を上回る確率、平均漁獲量、限界を上回る確率のグラフ
+
+## res_futureがMSEからの返り値の場合
+# graph_all <- compare_future_performance(lst(res_future_0.8HCR,res_future_current),
+#          res_vpa,res_MSY, is_MSE=TRUE)  
+# graph_all[[1]] # 平均親魚量、目標を上回る確率、平均漁獲量、限界を上回る確率のグラフ
+# graph_all[[2]] # ABCなどのbias
+
+```
+
 
 ### そのほか、従来からある作図関数のリスト
 - plot.future(将来予測の結果) ; 単一の将来予測の結果をとりあえずプロットするための関数
