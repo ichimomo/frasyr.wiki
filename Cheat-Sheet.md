@@ -72,6 +72,17 @@ graph_all[[1]] # 平均親魚量、目標を上回る確率、平均漁獲量、
 
 ```
 
+## compare_SRfit
+
+```
+data(res_sr_HSL1)
+data(res_sr_HSL2)
+
+(g1 <- compare_SRfit(list(HSL1=res_sr_HSL1, HSL2=res_sr_HSL2),
+                     biomass.unit=1000, number.unit=1000))
+```
+
+<img src="https://github.com/ichimomo/frasyr/wiki/img/SRplot.png" width="300pt">
 
 ### そのほか、従来からある作図関数のリスト
 - plot.future(将来予測の結果) ; 単一の将来予測の結果をとりあえずプロットするための関数
