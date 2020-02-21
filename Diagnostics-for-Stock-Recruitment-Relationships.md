@@ -27,16 +27,16 @@
 frasyrのインストール・読み込み
 
 ``` r
-devtools::install_github("ichimomo/frasyr@dev")
+# devtools::install_github('ichimomo/frasyr@dev')
 library(frasyr)
-library(stringr)
 ```
 
-rvpaデータの読み込み
+vpaデータの読み込み
 
 ``` r
+library(stringr)
 data(res_vpa)
-SRdata = get.SRdata(res_vpa)
+SRdata <- get.SRdata(res_vpa)
 ```
 
 通常の再生産関係（レジームなし）
@@ -139,7 +139,7 @@ outer1$AICc
        AR(0)    AR(1) 
     6.441233 8.729765 
 
--   `plot.autocor`は残差の自己相関に関するプロットを3つ出力します。左は再生産関係との残差の時系列を表しており、赤い線は平滑化された曲線です。この線が0から外れていると残差がホワイトノイズではなく、トレンドがあると言えます  
+-   `autocor.plot`は残差の自己相関に関するプロットを3つ出力します。左は再生産関係との残差の時系列を表しており、赤い線は平滑化された曲線です。この線が0から外れていると残差がホワイトノイズではなく、トレンドがあると言えます  
 -   真ん中はラグを1,2,3,…年と増やした場合の自己相関係数を表しています。青い線は95％信頼区間を示しています。1年のラグで有意なときは自己相関の推定を検討したほうがよいと考えられます  
 -   右側はLjung-Box検定におけるP値です。Ljung-Box検定の帰無仮説は「ラグが1\~mまでの全ての自己相関が0である」であり、対立仮説は「ラグ1から
     mまでの自己相関のうち、少なくとも一つが0でない」となります (参考:
@@ -147,7 +147,7 @@ outer1$AICc
     )。この場合、全ての点で有意（赤点で表示される）となっているのは、ラグ1の相関係数が高いからだと考えられます
 
 ``` r
-plot.autocor(resL1outer)
+autocor.plot(resL1outer)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/resid_AR1-1.png)
@@ -156,7 +156,7 @@ plot.autocor(resL1outer)
 (デフォルトは`use.resid=1`)。
 
 ``` r
-plot.autocor(resL1outer, use.resid = 2)
+autocor.plot(resL1outer, use.resid = 2)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/resid_AR2-1.png)
@@ -164,21 +164,21 @@ plot.autocor(resL1outer, use.resid = 2)
 `output=TRUE`とすればpngファイルが出力されます
 
 ``` r
-plot.autocor(resL1outer, output = TRUE, filename = "devianceAR")
-plot.autocor(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
+autocor.plot(resL1outer, output = TRUE, filename = "devianceAR")
+autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 ```
 
 ### ブートストラップ
 
 -   `boot.SR`には3種類のブートストラップ方法を実装しており、うち2つが残差のブートストラップで、残り一つがデータのブートストラップです。残差ブートストラップには、パラメトリックとノンパラメトリックの2つあります
 -   残差のパラメトリックブートストラップは、`fit.SR`の`pars$sd`を標準偏差とする正規分布からランダムに乱数を発生させ、予測値からのずれを加えて加入量のブートストラップデータを生成し、再推定しています  
--   残差のパラメトリックブートストラップは`method="p"`で実行可能で、図のプロットには`plot.bootSR`を使用する  
+-   残差のパラメトリックブートストラップは`method="p"`で実行可能で、図のプロットには`bootSR.plot`を使用する  
 -   ここでは100回でやっていますが、最終的に使用する予定の再生産関係には数を増やしたほうがよいと思われます（500回とか1000回）
 -   自己相関を推定していない場合は最後のrhoの図は表示されません
 
 ``` r
 boot.res1 = boot.SR(resL1outer, n = 100, method = "p")
-plot.bootSR(boot.res1)
+bootSR.plot(boot.res1)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot1-2.png)
@@ -189,7 +189,7 @@ plot.bootSR(boot.res1)
 
 ``` r
 boot.res2 = boot.SR(resL1outer, n = 100, method = "n")
-plot.bootSR(boot.res2)
+bootSR.plot(boot.res2)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot2-2.png)
@@ -202,7 +202,7 @@ plot.bootSR(boot.res2)
 
 ``` r
 boot.res3 = boot.SR(resL1outer, n = 100, method = "d")
-plot.bootSR(boot.res3)
+bootSR.plot(boot.res3)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot3-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot3-2.png)
@@ -210,9 +210,9 @@ plot.bootSR(boot.res3)
 図を画像ファイルとして保存する場合は`output=TRUE`とします
 
 ``` r
-plot.bootSR(boot.res1, filename = "para_boot", output = TRUE)
-plot.bootSR(boot.res2, filename = "nonpara_boot", output = TRUE)
-plot.bootSR(boot.res3, filename = "data_boot", output = TRUE)
+bootSR.plot(boot.res1, filename = "para_boot", output = TRUE)
+bootSR.plot(boot.res2, filename = "nonpara_boot", output = TRUE)
+bootSR.plot(boot.res3, filename = "data_boot", output = TRUE)
 ```
 
 ### ジャックナイフ
@@ -345,10 +345,10 @@ resR3$pars
                a        b        sd       rho
     1 0.02953365 47322.39 0.2577441 0.1068873
 
-自己相関に関するプロットは`plot.autocor`で出力されますが、標準偏差が年代によって変わっているので標準化残差を使っています
+自己相関に関するプロットは`autocor.plot`で出力されますが、標準偏差が年代によって変わっているので標準化残差を使っています
 
 ``` r
-plot.autocor(resR1)
+autocor.plot(resR1)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/resid_AR2_regime-1.png)
@@ -361,7 +361,7 @@ plot.autocor(resR1)
 
 ``` r
 boot.res4 = boot.SR(resR1, n = 100, method = "n")
-plot.bootSR(boot.res4)
+bootSR.plot(boot.res4)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-3.png)
@@ -370,7 +370,7 @@ plot.bootSR(boot.res4)
 
 ``` r
 boot.res5 = boot.SR(resR2, n = 100, method = "n")
-plot.bootSR(boot.res5)
+bootSR.plot(boot.res5)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-3.png)
