@@ -395,7 +395,7 @@ boot.res4 = boot.SR(resR1, n = 100, method = "n")
 bootSR.plot(boot.res4)
 ```
 
-![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)
+![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-3.png)
 
 レジーム間で共通のパラメータは各レジームで同じ図となります
 
@@ -404,7 +404,7 @@ boot.res5 = boot.SR(resR2, n = 100, method = "n")
 bootSR.plot(boot.res5)
 ```
 
-![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)
+![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-3.png)
 
 ### ジャックナイフ
 
