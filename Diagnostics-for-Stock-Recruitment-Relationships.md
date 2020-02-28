@@ -1,13 +1,15 @@
 -   [事前準備](#事前準備)
 -   [通常の再生産関係（レジームなし）](#通常の再生産関係レジームなし)
-    -   [再生産関係の推定とプロット](#再生産関係の推定とプロット)
+    -   [再生産関係の推定](#再生産関係の推定)
+    -   [結果の出力と図示](#結果の出力と図示)
     -   [残差の分布のチェック](#残差の分布のチェック)
     -   [残差の自己相関のチェック](#残差の自己相関のチェック)
     -   [ブートストラップ](#ブートストラップ)
     -   [ジャックナイフ](#ジャックナイフ)
     -   [プロファイル尤度](#プロファイル尤度)
 -   [レジームありの再生産関係](#レジームありの再生産関係)
-    -   [再生産関係の推定とプロット](#再生産関係の推定とプロット-1)
+    -   [再生産関係の推定](#再生産関係の推定-1)
+    -   [結果の出力と図示](#結果の出力と図示-1)
     -   [残差の分布のチェック](#残差の分布のチェック-1)
     -   [残差の自己相関のチェック](#残差の自己相関のチェック-1)
     -   [ブートストラップ](#ブートストラップ-1)
@@ -44,7 +46,7 @@ SRdata <- get.SRdata(res_vpa)
 
 まず、レジームを考慮しない通常の再生産関係についての診断について説明します
 
-### 再生産関係の推定とプロット
+### 再生産関係の推定
 
 ここではHS再生産関係④の①L2で自己相関ナシ、②L1で自己相関あり、③L1で自己相関を外側推定、④L2で自己相関を内側推定の4つのモデルを検討します
 
@@ -55,13 +57,26 @@ resL1outer = fit.SR(SRdata, SR = "HS", method = "L1", out.AR = TRUE, AR = 1, rep
 resL2inner = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 1, rep.opt = TRUE)
 ```
 
-例として④をプロットします：
+### 結果の出力と図示
+
+-   `out.SR`で結果をtxtファイルに出力できます
+-   例として④を使用します
+
+``` r
+out.SR(resL2inner, filename = "L2inner")
+```
+
+-   プロットには`SRplot_gg`が使えます
 
 ``` r
 (g1 = SRplot_gg(resL2inner))
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/estSR-no_regime-plot-1.png)
+
+``` r
+ggsave_SH(g1, file = "SRcurve.png")
+```
 
 ### 残差の分布のチェック
 
@@ -113,11 +128,11 @@ check.SRdist(resL2inner)
 
 -   残差の自己相関を事後的に推定するための関数`calc.residAR`を作りました。`fit.SR`の`out.AR`オプションとやっていることは同じですが、AICの差だけではなく尤度の値やAICc等の値も取り出せます  
 -   後述しますが、`fit.SRregime`でも外側で自己相関を推定できます  
+-   `output=TRUE`で結果をテキストファイルに出力します
     **※このチェックは必須ではないです**
 
 ``` r
-outer1 = calc.residAR(resL1)
-outer1 = calc.residAR(resL1)
+outer1 = calc.residAR(resL1, output = TRUE, filename = "residARouter")
 rbind(outer1$pars, resL1outer$pars)
 ```
 
@@ -152,7 +167,7 @@ autocor.plot(resL1outer)
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/resid_AR1-1.png)
 
-上は*再生産関係との残差*についてチェックをしましたが、*自己相関を推定した後での残差*についても、`use.resid=2`とすれば同様の図を描くことができます
+上は**再生産関係との残差**についてチェックをしましたが、**自己相関を推定した後での残差**についても、`use.resid=2`とすれば同様の図を描くことができます
 (デフォルトは`use.resid=1`)。
 
 ``` r
@@ -256,7 +271,7 @@ prof1 = prof.likSR(resL2inner, output = TRUE)
 
 次に、レジームで再生産関係を分けて推定した場合について説明します
 
-### 再生産関係の推定とプロット
+### 再生産関係の推定
 
 -   推定には`fit.SRregime`を使います。ここではHS,
     L1で、2005年にレジームシフトが生じた場合を候補とします  
@@ -277,11 +292,26 @@ c(resL2$AICc, resL1$AICc, resL2inner$AICc, resR1$AICc, resR2$AICc)
 
     [1] 10.79385 14.07974 13.40053 11.29241 19.24803
 
+### 結果の出力と図示
+
+-   `fit.SR`のときと同様に`out.SR`で結果をtxtファイルに出力できます
+
 ``` r
-(g2 = SRregime_plot(resR1, regime.name = c("Low", "High")))
+out.SR(resR1, filename = "Regime1")
+```
+
+-   プロットには`SRregime_plot`が使えます
+
+``` r
+(g2 = SRregime_plot(resR1, regime.name = c("Usual", "High")))
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/estSR-regime-plot-1.png)
+
+``` r
+ggplot2::ggsave(g2, file = "SRregime_curve.png", unit = "mm", width = 240, height = 120, 
+    dpi = 600)
+```
 
 ### 残差の分布のチェック
 
@@ -365,7 +395,7 @@ boot.res4 = boot.SR(resR1, n = 100, method = "n")
 bootSR.plot(boot.res4)
 ```
 
-![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-3.png)
+![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)
 
 レジーム間で共通のパラメータは各レジームで同じ図となります
 
@@ -374,7 +404,7 @@ boot.res5 = boot.SR(resR2, n = 100, method = "n")
 bootSR.plot(boot.res5)
 ```
 
-![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-3.png)
+![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)
 
 ### ジャックナイフ
 
@@ -405,3 +435,64 @@ prof2 = prof.likSR(resR1)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/proflik-regime1-1.png)
+\#\# 複数の再生産関係についてまとめてモデル診断 -
+複数の再生産関係の候補モデルについてまとめてモデル診断を行うための例コードを示します
+- 再生産関係モデルごとにフォルダを生成してそこに結果を出力します
+
+``` r
+# 再生産関係の候補を決め、名前を決めます
+# この名前のフォルダが生成され結果が格納される
+SRname_list = c("HSL2outer", "HSL2inner", "HSL2regime", "HSL1regime")
+for (i in 1:length(SRname_list)) {
+    SRname = SRname_list[i]
+    dir.create(SRname)
+    # 各モデルの設定をここで変えます (SRname_listの1番目から順番に)
+    resSR = switch(i, fit.SR(SRdata, SR = "HS", AR = 1, out.AR = TRUE, length = 50, 
+        rep.opt = TRUE), fit.SR(SRdata, SR = "HS", AR = 1, out.AR = FALSE, length = 50, 
+        rep.opt = TRUE), fit.SRregime(SRdata, SR = "HS", method = "L2", regime.year = c(2005), 
+        regime.par = c("a", "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE), 
+        fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a", 
+            "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE))
+    # 結果をtxtファイルに出力
+    out.SR(resSR, filename = paste0(SRname, "/resSR_", SRname))
+    # 再生産関係の図を出力
+    if (class(resSR) == "fit.SR") {
+        g1 = SRplot_gg(resSR)
+        ggsave_SH(g1, file = paste0(SRname, "/SRcurve_", SRname, ".png"))
+    } else {
+        g1 = SRregime_plot(resSR, labeling.year = c(min(SRdata$year), SRdata$year[SRdata$year %in% 
+            seq(1900, 2100, by = 10)], max(SRdata$year)))
+        ggplot2::ggsave(g1, file = paste0(SRname, "/SRcurve_", SRname, ".png"), unit = "mm", 
+            width = 240, height = 120, dpi = 600)
+    }
+    # プロファイル尤度を計算
+    proflik = prof.likSR(resSR, output = TRUE, filename = paste0(SRname, "/ProfLik_", 
+        SRname))
+    # 残差の分布チェック
+    check.SRdist(resSR, output = TRUE, filename = paste0(SRname, "/ResidDist_", SRname))
+    # 残差の自己相関をチェック
+    autocor.plot(resSR, output = TRUE, filename = paste0(SRname, "/devianceSR_", 
+        SRname))
+    # 自己相関を推定した場合、自己相関の推定後の残差に対してもチェックを行う
+    if (class(resSR) == "fit.SR" && resSR$input$AR) {
+        autocor.plot(resSR, use.resid = 2, output = TRUE, filename = paste0(SRname, 
+            "/residualSR_", SRname))
+    }
+    # ジャックナイフ解析
+    jack1 = jackknife.SR(resSR, output = TRUE, is.plot = TRUE, filename = paste0(SRname, 
+        "/jackknife_", SRname))
+    
+    # ブートストラップ解析 ブートストラップの回数
+    nboot = 100
+    # パラメトリック
+    boot.res1 = boot.SR(resSR, n = nboot, method = "p")
+    bootSR.plot(boot.res1, filename = paste0(SRname, "/para_boot_", SRname), output = TRUE)
+    # ノンパラメトリック
+    boot.res2 = boot.SR(resSR, n = nboot, method = "n")
+    bootSR.plot(boot.res2, filename = paste0(SRname, "/nonpara_boot_", SRname), output = TRUE)
+    # 結果の保存
+    SRdiagnosis = list(resSR = resSR, ProfLik = proflik, ParaBoot = boot.res1, NonParaBoot = boot.res2, 
+        Jackknife = jack1)
+    save(SRdiagnosis, file = paste0(SRname, "/SRdiagnosis.rda"))
+}
+```
