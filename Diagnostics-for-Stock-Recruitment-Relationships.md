@@ -2,6 +2,7 @@
 -   [通常の再生産関係（レジームなし）](#通常の再生産関係レジームなし)
     -   [再生産関係の推定](#再生産関係の推定)
     -   [結果の出力と図示](#結果の出力と図示)
+    -   [推定値の収束の有無や最適解に達しているかをチェック](#推定値の収束の有無や最適解に達しているかをチェック)
     -   [残差の分布のチェック](#残差の分布のチェック)
     -   [残差の自己相関のチェック](#残差の自己相関のチェック)
     -   [ブートストラップ](#ブートストラップ)
@@ -10,6 +11,7 @@
 -   [レジームありの再生産関係](#レジームありの再生産関係)
     -   [再生産関係の推定](#再生産関係の推定-1)
     -   [結果の出力と図示](#結果の出力と図示-1)
+    -   [推定値の収束の有無や最適解に達しているかをチェック](#推定値の収束の有無や最適解に達しているかをチェック-1)
     -   [残差の分布のチェック](#残差の分布のチェック-1)
     -   [残差の自己相関のチェック](#残差の自己相関のチェック-1)
     -   [ブートストラップ](#ブートストラップ-1)
@@ -19,8 +21,9 @@
 
 再生産関係の診断の手順を紹介します  
 診断の手法としては  
-- 残差の確率分布のチェック - 残差の自己相関のチェック - ブートストラップ
-- ジャックナイフ - プロファイル尤度  
+- 収束しているかや大域解かのチェック - 残差の確率分布のチェック -
+残差の自己相関のチェック - ブートストラップ - ジャックナイフ -
+プロファイル尤度  
 の5種類を実装しています  
 通常の再生産関係にも、レジーム分けをした再生産関係にも適用できます
 
@@ -78,6 +81,41 @@ out.SR(resL2inner, filename = "L2inner")
 ``` r
 ggsave_SH(g1, file = "SRcurve.png")
 ```
+
+### 推定値の収束の有無や最適解に達しているかをチェック
+
+-   `check.SRfit`という関数を使って、適切な推定値が得られているかを診断できます  
+-   ①収束しているか (convergence)  
+-   ②ヘッセ行列 (Hessian) の対角成分が正定値 (positive definite)
+    になっているか  
+-   ③境界条件（HSの場合SSBの両端、それ以外の場合直線関係や極端に強い密度依存関係）に達しているか  
+-   ④対数尤度が大域解 (global optimum) に 達しているか  
+-   ⑤大域的最適解をもつパラメータがひとつに決まるかどうか（④で大域解が出られている場合のみ）  
+-   **赤字でメッセージが表示された場合、問題がある可能性があります**
+-   **HSでL1を使う場合、大域解にたどり着いていなかったり、尤度が全く同じ解が複数得られることがあります**  
+-   output = TRUEで結果を出力
+-   今回の結果は問題なし
+
+``` r
+check_L2 = check.SRfit(resL2, output = TRUE, filename = "check_L2")
+```
+
+    Successful convergence 
+    Hessian successfully having positive definite 
+    Parameters not reaching boundaries (successful) 
+    Successfully achieving the global optimum 
+    Parameters successfully achieving the single solution 
+
+``` r
+check_L1 = check.SRfit(resL1, output = TRUE, filename = "check_L1")
+```
+
+    Successful convergence 
+    Hessian successfully having positive definite 
+    Parameters not reaching boundaries (successful) 
+    Successfully achieving the global optimum 
+
+    Different parameter values achieving the global optimum
 
 ### 残差の分布のチェック
 
@@ -307,12 +345,92 @@ out.SR(resR1, filename = "Regime1")
 (g2 = SRregime_plot(resR1, regime.name = c("Usual", "High")))
 ```
 
+    Joining, by = c("Regime", "SSB", "R", "Category")
+
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/estSR-regime-plot-1.png)
 
 ``` r
 ggplot2::ggsave(g2, file = "SRregime_curve.png", unit = "mm", width = 240, height = 120, 
     dpi = 600)
 ```
+
+### 推定値の収束の有無や最適解に達しているかをチェック
+
+-   `fit.SRregime`の場合でも`check.SRfit`という関数を使って、適切な推定値が得られているかを診断できます
+-   `resR1`では、**「異なるパラメータ値で同じ最大対数尤度が得られる」**という結果になっています
+-   **HS & L1のとき、こういった現象がたびたび生じることがあるようです**
+
+``` r
+check_R1 = check.SRfit(resR1, output = TRUE, filename = "check_R1")
+```
+
+    Successful convergence 
+    Hessian successfully having positive definite 
+    Parameters not reaching boundaries (successful) 
+    Successfully achieving the global optimum 
+
+    Different parameter values achieving the global optimum
+
+``` r
+check_R2 = check.SRfit(resR2, output = TRUE, filename = "check_R2")
+```
+
+    Successful convergence 
+    Hessian successfully having positive definite 
+    Parameters not reaching boundaries (successful) 
+
+    NOT achieving the global optimum
+
+-   `resR2`では「最適解に達していない」というメッセージが出ます
+-   このメッセージが出た場合、optimumに最適解の結果オブジェクトが格納されていますので、対数尤度やAICcやパラメータ値を比較できます
+
+``` r
+c(resR2$loglik, check_R2$optimum$loglik)
+```
+
+    [1] -3.3740151  0.3233337
+
+``` r
+c(resR2$AICc, check_R2$optimum$AICc)
+```
+
+    [1] 19.24803 11.85333
+
+``` r
+resR2$regime_pars
+```
+
+    # A tibble: 2 x 4
+      regime      a      b    sd
+       <dbl>  <dbl>  <dbl> <dbl>
+    1      0 0.0279 56201. 0.322
+    2      1 0.0279 52051. 0.256
+
+``` r
+check_R2$optimum$regime_pars
+```
+
+    # A tibble: 2 x 4
+      regime      a      b    sd
+       <dbl>  <dbl>  <dbl> <dbl>
+    1      0 0.0319 52383. 0.290
+    2      1 0.0319 34230. 0.220
+
+-   最適解を更新して再チェックできます  
+-   結果を更新すれば問題ないという結果に…
+-   HS &
+    L1でも解が一意的に求まる場合と求まらない場合の差は分からないが、レジームを完全に分けるなどパラメータ数に対してデータが少ない場合に生じやすいように思われる
+
+``` r
+resR2 = check_R2$optimum
+check_R2 = check.SRfit(resR2, output = TRUE, filename = "check_R2")
+```
+
+    Successful convergence 
+    Hessian successfully having positive definite 
+    Parameters not reaching boundaries (successful) 
+    Successfully achieving the global optimum 
+    Parameters successfully achieving the single solution 
 
 ### 残差の分布のチェック
 
@@ -332,6 +450,11 @@ check.SRdist(resR1)
 
 ``` r
 outer_R1 = calc.residAR(resR1, per_regime = TRUE)
+```
+
+    Joining, by = "regime"
+
+``` r
 outer_R1$regime_pars
 ```
 
@@ -350,6 +473,11 @@ outer_R1$AICc
 
 ``` r
 outer_R0 = calc.residAR(resR1, per_regime = FALSE)
+```
+
+    Joining, by = "regime"
+
+``` r
 outer_R0$regime_pars
 ```
 
@@ -383,6 +511,8 @@ resR3$pars
 autocor.plot(resR1)
 ```
 
+    Standardized residuals are used for 'fit.SRregime'
+
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/resid_AR2_regime-1.png)
 
 ### ブートストラップ
@@ -396,7 +526,7 @@ boot.res4 = boot.SR(resR1, n = 100, method = "n")
 bootSR.plot(boot.res4)
 ```
 
-![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-3.png)
+![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime1-2.png)
 
 レジーム間で共通のパラメータは各レジームで同じ図となります
 
@@ -405,7 +535,7 @@ boot.res5 = boot.SR(resR2, n = 100, method = "n")
 bootSR.plot(boot.res5)
 ```
 
-![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-3.png)
+![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot-regime2-2.png)
 
 ### ジャックナイフ
 
@@ -457,6 +587,15 @@ for (i in 1:length(SRname_list)) {
         regime.par = c("a", "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE), 
         fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a", 
             "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE))
+    # 収束＆大域解かどうかを診断
+    check = check.SRfit(resSR, output = TRUE, filename = paste0(SRname, "/checkSRfit_", 
+        SRname))
+    if (!is.null(check$optimum)) {
+        # 大域解に達していない場合、結果を更新して再チェック
+        resSR = check$optimum
+        check = check.SRfit(resSR, output = TRUE, filename = paste0(SRname, "/checkSRfit_", 
+            SRname))
+    }
     # 結果をtxtファイルに出力
     out.SR(resSR, filename = paste0(SRname, "/resSR_", SRname))
     # 再生産関係の図を出力
