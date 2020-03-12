@@ -122,6 +122,15 @@ zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr
 
 開発結果を共有するためには、自分のユーザアカウントのgithubサイトからPull requestをichimomo/frasyrに出します。ただし、デフォルトではichimomo/frasyrのmasterブランチにプルリクしてしまうので、request先にdevブランチを指定してください。
 
+# 正式版のリリース手順（メモ）
+- DESCRIPTIONのバージョン番号を変更 & devtools::check() & commit to dev
+- 対応するfrasyr_toolも更新、frasyrのdev版で動くか確認
+- 関連するREADMEの編集
+- master版にアップ
+- git tag -a "tagname" -m "memo" & git push origin tagname
+- github上でtagとreleaseを関連づけ（必要か？）
+- frasyrの対応するバージョンをインストールしたRでfraysr_toolのmasterが問題なく動くかどうかをテスト
+
 --- 
 
 frasyr_tool群の全体説明は[こちら](https://ichimomo.github.io/main/)
