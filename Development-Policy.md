@@ -124,12 +124,13 @@ zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr
 
 # 正式版のリリース手順（メモ）
 - DESCRIPTIONのバージョン番号を変更 & devtools::check() & commit to dev
-- 対応するfrasyr_toolも更新、frasyrのdev版で動くか確認
-- 関連するREADMEの編集
-- master版にアップ
+- 関連するREADMEの編集（frasyr, frasyr_tool, main）
+- 対応するfrasyr_toolのdevも更新（0do_all.rに対応するリリースバージョンを記載）
+- frasyrのdev版をdevtools::load_all()して動くかどうか確認（本当はinstall_github("ichimomo/frasyr@dev")のほうが良い）
+- frasyr、frasyr_toolをmasterにアップ
 - git tag -a "tagname" -m "memo" & git push origin tagname
 - github上でtagとreleaseを関連づけ（必要か？）
-- frasyrの対応するバージョンをインストールしたRでfraysr_toolのmasterが問題なく動くかどうかをテスト
+- frasyrの対応するバージョンをインストールし（install_github("ichimomo/frasyr@dev")）たRでfraysr_toolのmasterが問題なく動くかどうかをテスト
 
 --- 
 
