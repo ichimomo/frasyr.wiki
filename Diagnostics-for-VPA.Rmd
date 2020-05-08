@@ -1,0 +1,77 @@
+---
+title: "VPAモデル診断スクリプト"
+author: "Kohei Hamabe & Momoko Ichinokawa"
+date: "`r Sys.Date()`"
+output:
+  md_document
+---
+
+```{r, echo=FALSE}
+library(knitr)
+library(rmarkdown)
+library(tidyverse, quietly = TRUE)
+#render("text.Rmd")
+
+## Global options
+options(max.print="75")
+knitr::opts_chunk$set(echo=TRUE,
+#                     cache=TRUE,
+               prompt=FALSE,
+               tidy=FALSE,
+               comment=NA,
+               message=FALSE,
+               warning=FALSE,
+	       fig.width=6,fig.height=3)
+```
+
+- 基本的には「チューニングあり」VPAが対象
+- sample dataは
+
+# 感度分析
+- 資源評価モデルにおけるさまざまな仮定の変化が推定資源量などにどのような影響を与えるか確認する。理想的には再生産関係、管理基準値などへの影響も見たほうが良い
+- VPA共通の項目
+   - α
+   - 生物パラメータ各種（自然死亡係数、年齢別体重、成熟率など）
+- チューニングなしの場合
+   - 最終年のF＝過去数年のFと同じの仮定のチェック（何年分のFを平均するか）
+   
+```{r, echo=TRUE, fig.width=7,fig.height=5}
+
+
+
+```
+
+
+
+# jitter analysis
+
+# 残差プロット
+- x軸：年、y軸：CPUE予測値（線）と観測値（点）の比較
+- x軸：年、y軸：残差、情報：SD、できればSDから予測される95percentileの線、残差の自己相関係数の計算
+- x軸：CPUE観測値、y軸：CPUE予測値、観測値と予測値のあいだに非線形性が仮定されている場合にはその予測曲線
+ 
+# レトロスペクティブ解析
+- 過去～7年分くらいのデータを削除して資源計算をしなおした場合の資源量推定の結果
+  - 非線形パラメータbを推定しなおすかどうか
+  - リッジの場合、λを推定しなおすかどうか
+  - デフォルトは、様々なパラメータは固定として良い
+  
+# ブートストラップによる信頼区間推定
+  - 既存関数を使って
+  - bは毎回推定しなおす？→西嶋さんなどに確認
+  - ノンパラ、パラなどいくつか方法がある
+  
+# 尤度プロファイルによる信頼区間推定  
+  - 既存関数がある
+  - 複数CPUEがある場合、できれば、要素ごとの尤度プロファイルを示してほしい
+
+
+
+
+
+
+```{r, echo=TRUE, fig.width=7,fig.height=5}
+
+
+
+```
