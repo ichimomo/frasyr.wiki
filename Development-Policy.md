@@ -90,33 +90,35 @@ git push origin
 githubサイトで「Compare & pull request」をクリックし、compare:zzzからbase:devに対してpull requestを出します。（デフォルトでbase:masterになっていることに注意してください。）
 
 ## ichimomo/frasyrをForkしてから手元のPCにcloneする方法
-ここではichimomo/frasyrを自分のgitアカウントにForkしてからcloneする方法について説明します（[概念](https://qiita.com/matsubox/items/09904e4c51e6bc267990)）。自分のgithubアカウントを所有していることが前提です。ichimomo/frasyrのgithubサイトの右上にあるForkをクリックします。すると、自分のgithubサイトにichimomo/frasyrがコピーされます。手元のPCにはForkされた自分のgithubをcloneしてファイルをコピーします。
+ここではichimomo/frasyrを自分のgitアカウントにForkしてからcloneする方法について説明します（[概念](https://qiita.com/matsubox/items/09904e4c51e6bc267990)）。自分のgithubアカウントを所有していることが前提です。ichimomo/frasyrのgithubサイトの右上にあるForkをクリックします。
+すると、自分のgithubサイトにichimomo/frasyrがコピーされます。
+手元のPCにはForkされた自分のgithubをcloneしてファイルをコピーします。
 
-git clone https://github.com/【ユーザーアカウント】/frasyr.git
+git clone https://github.com/【自分のユーザーアカウント】/frasyr.git
 
-このままではcloneしたのは自分のアカウントにあるmasterブランチになっています。まずdevブランチを作成します。
+このままではcloneしたのは自分のアカウントにあるmasterブランチになっています。（これはもう使いません。）
 
-git branch dev
-
+(初回だけ）
 Fork元のichimomo/frasyrにあるdevを含む様々なブランチの情報を手元のPCに持ってくるためには、Fork元の情報があることを明示します。
 
-git remote add upstream https://github.com/ichimomo/frasyr.git
+git remote add FORK-MOTO https://github.com/ichimomo/frasyr.git
 
-git fetch upstream
+git fetch -a
 
-git checkout dev
+(Issueを見て、取り組む課題を決める）
 
-git merge --ff upstream/dev
+git checkout -b FORK-MOTO/dev issue123
 
 このうえで手元のPCでのエディター(Rstudio含)を使い開発を行います。開発に区切りがついたら、改定したファイルをaddしてcommitします。さらに【ユーザーアカウント】/frasyrにpushする際に
 
-git push origin dev
-
-とすると、【ユーザーアカウント】/frasyrにdevブランチが作られ、ファイルが送られます。【ユーザーアカウント】/frasyrリポジトリがoriginという扱いになります。以下のログが表示されるかを確認します。
-
+git push --set-upstream origin issue123 (Only first time)
+とすると、【自分のユーザーアカウント】/frasyrにissue123ブランチが作られ、ファイルが送られます。
+【ユーザーアカウント】/frasyrリポジトリがoriginという扱いになります。以下のログが表示されるかを確認します。
 To https://github.com/【ユーザーアカウント】/frasyr.git
 
-　　 xxxxxx..xxxxxy              dev -> dev
+　　 xxxxxx..xxxxxy              issue123 -> 123
+
+2回目以降は、`git push` だけでOKです
 
 zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr/wiki/frasyr-%E9%96%8B%E7%99%BA%E6%89%8B%E9%A0%86%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#ichimomofrasyr%E3%82%92%E6%89%8B%E5%85%83%E3%81%AEpc%E3%81%ABclone%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)の通りです。ただし、pushする先はorigin、つまり【ユーザーアカウント】/frasyrリポジトリになります。
 
