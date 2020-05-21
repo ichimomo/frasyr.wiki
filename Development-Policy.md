@@ -103,7 +103,7 @@ Fork元のichimomo/frasyrにあるdevを含む様々なブランチの情報を�
 
 git remote add FORK-MOTO https://github.com/ichimomo/frasyr.git
 
-git fetch -a
+git fetch --all
 
 (Issueを見て、取り組む課題を決める）
 
