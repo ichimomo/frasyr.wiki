@@ -579,12 +579,12 @@ for (i in 1:length(SRname_list)) {
     SRname = SRname_list[i]
     dir.create(SRname)
     # 各モデルの設定をここで変えます (SRname_listの1番目から順番に)
-    resSR = switch(i, fit.SR(SRdata, SR = "HS", AR = 1, out.AR = TRUE, length = 50, 
-        rep.opt = TRUE), fit.SR(SRdata, SR = "HS", AR = 1, out.AR = FALSE, length = 50, 
-        rep.opt = TRUE), fit.SRregime(SRdata, SR = "HS", method = "L2", regime.year = c(2005), 
-        regime.par = c("a", "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE), 
-        fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a", 
-            "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE))
+    resSR = switch(i, fit.SR(SRdata, SR = "HS", AR = 1, out.AR = TRUE, length = 50), 
+                      fit.SR(SRdata, SR = "HS", AR = 1, out.AR = FALSE, length = 50), 
+                      fit.SRregime(SRdata, SR = "HS", method = "L2", regime.year = c(2005), 
+                          regime.par = c("a", "b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE), 
+                      fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), 
+                          regime.par = c("a","b", "sd")[1:3], regime.key = c(0, 1), length = 10, use.fit.SR = FALSE))
     # 収束＆大域解かどうかを診断
     check = check.SRfit(resSR, output = TRUE, filename = paste0(SRname, "/checkSRfit_", 
         SRname))
