@@ -304,6 +304,41 @@ prof1 = prof.likSR(resL1outer)
 prof1 = prof.likSR(resL2inner, output = TRUE)
 ```
 
+### パラメータ間相関
+
+-   パラメータa, bの値がどれだけ相関を持つか、相関係数を算出します。
+-   パラメータa, b間の相関が強いと推定が不安定になっている可能性があります。
+
+```{r,warning=FALSE}
+res_corSR <- corSR(resSR=resL1)
+res_corSR$cor[1,2]
+```
+[1] 7.911588e-06
+-   相関係数の値は小さく、パラメータa,bは関連は小さい。
+
+### スティープネス
+-   SR=BH,RIにおいて、F=0の時の初期資源量から理論上求められる加入量R0に対する、0.2B0の時の加入量Rの比であるスティープネスhが計算されます。
+-   SR=BHでは
+　　　h = (a 0.2B0 / (1 + b 0.2B0) ) / R0 = a 0.2SPR0/( (1 + b 0.2B0))
+　　　となります。
+-   SR=RIでは
+　　　h = a 0.2B0 exp (-b 0.2B0) / R0 = a 0.2SPR0 exp (-b 0.2B0)
+　　　となります。
+-   スティープネスは再生産モデルの密度補償効果の程度を示します。0.2から1の間の値を取り、0.2の時は密度補償効果がないことを、1の時は親魚量に関わらず一定の加入量が得られることを意味します。
+-   また、SR=HSのときはPunt et al. (2013)[https://doi.org/10.1093/icesjms/fst162]に従い、
+　　　h= 1 - b/B0
+　　　と定義します。
+
+```{r,warning=FALSE}
+year <- as.character(max(res_vpa$input$rec.year))
+res_steepness <- calc_steepness(SR=resL2$input$SR,rec_pars=resL2$pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
+res_steepness$h
+```
+[1] 0.8951634
+-   スティープネスの値から十分な密度補償効果があると考えられる。
+
+### 
+
 レジームありの再生産関係
 ------------------------
 
