@@ -314,8 +314,9 @@ prof1 = prof.likSR(resL2inner, output = TRUE)
 ```{r,warning=FALSE}
 res_corSR <- corSR(resSR=resL1)
 res_corSR$cor[1,2]
-```
 [1] 7.911588e-06
+```
+
 -   相関係数の値は小さく、パラメータa,bは関連は小さい。
 
 ### スティープネス
@@ -330,8 +331,9 @@ res_corSR$cor[1,2]
 year <- as.character(max(res_vpa$input$rec.year))
 res_steepness <- calc_steepness(SR=resL2$input$SR,rec_pars=resL2$pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
 res_steepness$h
-```
 [1] 0.8951634
+```
+
 -   スティープネスの値から十分な密度補償効果があると考えられる。
 
 ### 
