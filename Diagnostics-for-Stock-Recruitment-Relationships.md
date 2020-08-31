@@ -622,15 +622,18 @@ res_corSR_R1$cor[2,4]
 
 ```{r,warning=FALSE}
 year <- as.character(max(res_vpa$input$rec.year))
-reg1_pars <- as.dataframe(resR1$pars$a[1],resR1$pars$b[1],resR1$pars$sd[1])
+# 一つ目のレジーム
+reg1_pars <-as.data.frame(cbind(resR1$pars$a[1],resR1$pars$b[1]))
+names(reg1_pars) <- c("a","b")
 res_steepness_reg1 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg1_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
-res_steepness$h
-[1] 0.8951634
-h_R1 <- corSR(resSR=resR1)
-res_corSR_R1$cor[1,3]
-[1] -0.444067
-res_corSR_R1$cor[2,4]
-[1] -0.5632788
+res_steepness_reg1$h
+[1] 0.9084309
+# 二つ目のレジーム
+reg2_pars <-as.data.frame(cbind(resR1$pars$a[2],resR1$pars$b[2]))
+names(reg2_pars) <- c("a","b")
+res_steepness_reg2 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg2_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
+res_steepness_reg2$h
+[1] 0.8813181
 ```
 
 
