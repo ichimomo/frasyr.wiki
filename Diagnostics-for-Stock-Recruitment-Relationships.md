@@ -20,6 +20,7 @@
     -   [ジャックナイフ](#ジャックナイフ-1)
     -   [プロファイル尤度](#プロファイル尤度-1)
     -   [パラメータ間相関](#パラメータ間相関-1)
+    -   [スティープネス](#スティープネス-1)
 -   [複数の再生産関係についてまとめてモデル診断](#複数の再生産関係についてまとめてモデル診断)
 
 再生産関係の診断の手順を紹介します  
@@ -613,6 +614,25 @@ res_corSR_R1$cor[2,4]
 [1] -0.5632788
 ```
 -   どちらのレジームにおいてもパラメータ間に負の相関関係がみられる。
+
+### スティープネス
+
+-   レジームがある場合、レジームごとに計算します。
+-   パラメータセットをレジームごとに用意し、calc_steepness関数の引数に入れます。
+
+```{r,warning=FALSE}
+year <- as.character(max(res_vpa$input$rec.year))
+reg1_pars <- as.dataframe(resR1$pars$a[1],resR1$pars$b[1],resR1$pars$sd[1])
+res_steepness_reg1 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg1_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
+res_steepness$h
+[1] 0.8951634
+h_R1 <- corSR(resSR=resR1)
+res_corSR_R1$cor[1,3]
+[1] -0.444067
+res_corSR_R1$cor[2,4]
+[1] -0.5632788
+```
+
 
 複数の再生産関係についてまとめてモデル診断
 ------------------------------------------
