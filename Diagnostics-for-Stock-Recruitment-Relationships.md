@@ -201,7 +201,7 @@ outer1$AICc
 -   右側はLjung-Box検定におけるP値です。Ljung-Box検定の帰無仮説は「ラグが1\~mまでの全ての自己相関が0である」であり、対立仮説は「ラグ1から
     mまでの自己相関のうち、少なくとも一つが0でない」となります (参考:
     <a href="https://to-kei.net/time-series-analysis/hypothesis-testing/" class="uri">https://to-kei.net/time-series-analysis/hypothesis-testing/</a>
-    )。この場合、全ての点で有意（赤点で表示される）となっているのは、ラグ1の相関係数が高いからだと考えられます
+    )。赤点で表示される箇所が有意となります
 
 ``` r
 autocor.plot(resL1outer)
