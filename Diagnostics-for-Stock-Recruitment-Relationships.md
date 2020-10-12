@@ -327,7 +327,7 @@ res_corSR$cor[1,2]
 -   SR=BHでは　h = (a 0.2B0 / (1 + b 0.2B0) ) / R0 = a 0.2SPR0/( (1 + b 0.2B0))　となります。
 -   SR=RIでは　h = a 0.2B0 exp (-b 0.2B0) / R0 = a 0.2SPR0 exp (-b 0.2B0)　となります。
 -   スティープネスは再生産モデルの密度補償効果の程度を示します。0.2から1の間の値を取り、0.2の時は密度補償効果がないことを、1の時は親魚量に関わらず一定の加入量が得られることを意味します。
--   また、SR=HSのときはPunt et al. (2013)[https://doi.org/10.1093/icesjms/fst162]に従い、　h= 1 - b/B0　と定義します。
+-   また、SR=HSのときはPunt et al. (2014)[https://doi.org/10.1093/icesjms/fst162]に従い、　h= 1 - b/B0　と定義します。
 
 ```{r,warning=FALSE}
 year <- as.character(max(res_vpa$input$rec.year))
