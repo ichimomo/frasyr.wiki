@@ -12,6 +12,5 @@
 最新の記事リストは [GitHub Pages](https://ichimomo.github.io/frasyr/articles/)をご覧ください
 
 # 開発者向け情報
-- [基本的なワークフロー](https://github.com/ichimomo/frasyr/wiki/Development-Policy)
-- [継続的インテグレーションに関する情報](継続的インテグレーションに関する情報.md)
+- [開発ワークフロー](https://github.com/ichimomo/frasyr/wiki/Development-Policy)
 
