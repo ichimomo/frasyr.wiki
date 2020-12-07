@@ -1,1 +1,1 @@
-Welcome to the frasyr wiki!
+frasyr-各種情報.md
