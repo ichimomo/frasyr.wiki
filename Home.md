@@ -1,4 +1,4 @@
-# 魚種担当者向け情報報報
+# 魚種担当者向け情報
  - VPA
    - [資源量推定の方法](https://ichimomo.github.io/frasyr/articles/vpa.html)
    - [モデル診断の方法](https://ichimomo.github.io/frasyr/articles/Diagnostics-for-VPA.html)
