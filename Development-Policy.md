@@ -123,7 +123,7 @@ zzzブランチで開発をすれば、[上記](https://github.com/fshin3/frasyr
 
 # [リリース手順](https://github.com/ichimomo/frasyr/wiki/howto_release)
 
-# [継続的インテグレーションに関する情報](https://github.com/ichimomo/frasyr/wiki/howto_ci)
+# [継続的インテグレーションに関する情報](https://github.com/ichimomo/frasyr/wiki/継続的インテグレーションに関する情報)
 
 
 --- 
