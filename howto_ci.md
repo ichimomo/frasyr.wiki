@@ -32,16 +32,18 @@ frasyr では、Travis CI も GitHub Action も既に稼働しているので、
 |異常なキャッシュが残っている|環境構築ができない|[キャッシュ管理ページ](https://user-images.githubusercontent.com/14845847/101298402-2483a800-3871-11eb-87d1-ace2ee86c804.png)からキャッシュを削除したのち、ビルドを再トリガー|
 
 ### 将来的にメンテナンスが必要になる可能性のある項目
-- 処理を走らせるブランチの設定
-- ビルドマシン OS や R のバージョンアップ
+- 自動処理を走らせるブランチの指定（コミット`36f8f96`の時点では [`dev`](https://github.com/ichimomo/frasyr/blob/505fc24e631838577f25292b9582725855d28c99/.github/workflows/pkgdown.yaml#L3)）
+- ビルドマシン OS や R のバージョンアップ（例えば [PR#526](https://github.com/ichimomo/frasyr/pull/526)のように）
 
 ## 付録
+
 ### セットアップ
+
+#### GitHub Actions
+- 設定ファイル: .github/workflows/foobar.yml を作成（[`usethis::use_github_actions()`で生成可能](https://usethis.r-lib.org/reference/github_actions.html#use-github-actions-)）
+- GitHub Actions は GitHub のサービスなのでこれで設定完了
+
 #### Travis CI
-- .travis.yml を作成（usethis::use_travis() で生成可能 https://usethis.r-lib.org/reference/ci.html）
-- Travis が GitHub にアクセスすることを許可
-********* GitHub Actions
-- 設定ファイル: .github/workflows/foobar.yml を作成（usethis::use_github_actions()で生成可能）
-
-
-
+- .travis.yml を作成（[`usethis::use_travis()` で生成可能](https://usethis.r-lib.org/reference/ci.html#use-travis-)）
+- Travis が GitHub にアクセスすることを許可（cf. https://docs.travis-ci.com/user/tutorial#to-get-started-with-travis-ci-using-github）
+- 設定完了
