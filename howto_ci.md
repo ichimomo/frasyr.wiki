@@ -29,7 +29,7 @@ frasyr では、Travis CI も GitHub Action も既に稼働しているので、
 |:--|:--|:--|
 |コミット忘れ|ローカルには必要ファイルがあるが、コミットし忘れているために GitHub 上にファイルがない|コミットしてpush|
 |ビルドマシンの不具合|環境構築ができない|エラーメッセージを検索すると、同様のエラーで盛り上がっているIssueなどがヒットする。動向を見守り、解決したらビルドを再トリガー|
-|異常なキャッシュが残っている|環境構築ができない|[キャッシュ管理ページ](https://user-images.githubusercontent.com/14845847/101298402-2483a800-3871-11eb-87d1-ace2ee86c804.png)からキャッシュを削除したのち、ビルドを再トリガー|
+|異常なキャッシュが残っている|環境構築ができない|[キャッシュ管理ページ](https://user-images.githubusercontent.com/14845847/101298402-2483a800-3871-11eb-87d1-ace2ee86c804.png)からキャッシュを削除したのち、ビルドを再トリガー。参考: [異常なキャッシュの削除方法](#異常なキャッシュの削除方法)|
 
 ### 将来的にメンテナンスが必要になる可能性のある項目
 - 自動処理を走らせるブランチの指定（コミット`36f8f96`の時点では [`dev`](https://github.com/ichimomo/frasyr/blob/505fc24e631838577f25292b9582725855d28c99/.github/workflows/pkgdown.yaml#L3)）
@@ -47,3 +47,31 @@ frasyr では、Travis CI も GitHub Action も既に稼働しているので、
 - .travis.yml を作成（[`usethis::use_travis()` で生成可能](https://usethis.r-lib.org/reference/ci.html#use-travis-)）
 - Travis が GitHub にアクセスすることを許可（cf. https://docs.travis-ci.com/user/tutorial#to-get-started-with-travis-ci-using-github）
 - 設定完了
+
+### 異常なキャッシュの削除方法（`frasyr` における実例）
+
+この問題は、他のビルド失敗と比べて原因に気づくのが難しいので情報をまとめます。
+
+#### 現象の整理
+
+- [PR#460](https://github.com/ichimomo/frasyr/pull/460)（`dev2 <- TAC_carry_over`）において、Travis の Pull Request ビルドが https://github.com/ichimomo/frasyr/pull/460/commits/ed0a5bc532ffadbc3b5c730088afec7ccc356539 （この PR の下から 5 番目のコミット）から突然失敗するようになった
+- 他の GitHub Actions の全check、Travis の Push ビルドは通っているところが不可解だった[](https://user-images.githubusercontent.com/14845847/103964671-5d2fdd80-519f-11eb-94cc-e9ec59f03c6e.png)
+- Travis のビルド#676のログ[2091--2096行目](https://travis-ci.com/github/ichimomo/frasyr/builds/182009842#L2091-L2096)には、「TMBの共有オブジェクトがない」というエラーが出ていた
+- このコミット自体には怪しい差分はなく、また `blame` で調査してみても、ビルド失敗箇所（`test-data.handler.Rの3行目`）は、このコミット以前からそこにあるようだった
+
+#### 現象から推察されること
+
+- Push のビルドは全て通っていることから、原因は:
+  - コードベースではなく Travis のビルド環境にあると考えられる
+  - PR 元のブランチ`TAC_carry_over`のビルド環境ではなく、PR 先である`dev2`のビルド環境にあると考えられる
+  - `dev2`を`dev`から派生させた際のビルドが途中で手動キャンセルされたらしく、その際にコンパイル不良となった TMB 関連のオブジェクトがビルド環境にキャッシュされていたと考えられた
+
+#### 対応
+エラーメッセージで web 検索したところ https://github.com/travis-ci/travis-ci/issues/7263 がヒット。
+これを参考に、Travis のキャッシュを削除したところ、再びコミットが成功するようになった
+
+#### 教訓
+
+- エラーメッセージをよく読むこと
+- ビルド失敗は、コードベースでなく、ビルド環境側にあることもある
+- GitHub のエラーか、Travis のエラーかを落ち着いて考えることが必要
