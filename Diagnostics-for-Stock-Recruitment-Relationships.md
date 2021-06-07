@@ -277,6 +277,7 @@ bootSR.plot(boot.res3, filename = "data_boot", output = TRUE)
 ### ジャックナイフ
 
 データを一点ずつ除いて再推定し、各データが与える影響を評価します
+自己相関ありのジャックナイフが有効なのは同時推定の場合のみ（1年分をmissingにした場合の尤度を計算して最適化しています）になっています
 
 ``` r
 jack1 = jackknife.SR(resL1outer, is.plot = TRUE)
