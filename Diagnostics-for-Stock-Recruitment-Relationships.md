@@ -237,8 +237,8 @@ autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 -   derive_biopar関数を用いてbio_parオブジェクトを作成します。ここではres_vpaに収められている入力の最終年をつかいます。
 
 ```{r,warning=FALSE}
-year <- as.character(max(res_vpa$input$rec.year))
-bio_par <- derive_biopar(res_vpa,derive_year=year)
+h_year <- max(res_vpa$input$rec.year)
+bio_par <- derive_biopar(res_vpa,derive_year=h_year)
 resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0, bio_par=bio_par)
 resL2$steepness$h
 [1] 0.8951634
@@ -564,8 +564,8 @@ autocor.plot(resR1)
 -   fit.SRregime関数の引数にbio_parオブジェクトを代入します。
 
 ```{r,warning=FALSE}
-year <- as.character(max(res_vpa$input$rec.year))
-bio_par<-derive_biopar(res_vpa,derive_year=year)
+h_year <- max(res_vpa$input$rec.year)
+bio_par<-derive_biopar(res_vpa,derive_year=h_year)
 resRegime <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a","b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1),bio_par = bio_par)
 resRegime$steepness
       SPR0      SB0       R0       B0         h regime
