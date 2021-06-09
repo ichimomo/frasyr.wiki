@@ -565,18 +565,12 @@ autocor.plot(resR1)
 
 ```{r,warning=FALSE}
 year <- as.character(max(res_vpa$input$rec.year))
-# 一つ目のレジーム
-reg1_pars <-as.data.frame(cbind(resR1$pars$a[1],resR1$pars$b[1]))
-names(reg1_pars) <- c("a","b")
-res_steepness_reg1 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg1_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
-res_steepness_reg1$h
-[1] 0.9084309
-# 二つ目のレジーム
-reg2_pars <-as.data.frame(cbind(resR1$pars$a[2],resR1$pars$b[2]))
-names(reg2_pars) <- c("a","b")
-res_steepness_reg2 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg2_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
-res_steepness_reg2$h
-[1] 0.8813181
+bio_par<-derive_biopar(res_vpa,derive_year=year)
+resRegime <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a","b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1),bio_par = bio_par)
+resRegime$steepness
+      SPR0      SB0       R0       B0         h regime
+1 330.4307 551534.5 1669.138 668919.2 0.9084309      0
+2 330.4307 363708.0 1100.709 441117.0 0.8813181      1
 ```
 
 ### ブートストラップ
