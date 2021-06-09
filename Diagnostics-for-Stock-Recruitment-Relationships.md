@@ -5,22 +5,22 @@
     -   [推定値の収束の有無や最適解に達しているかをチェック](#推定値の収束の有無や最適解に達しているかをチェック)
     -   [残差の分布のチェック](#残差の分布のチェック)
     -   [残差の自己相関のチェック](#残差の自己相関のチェック)
+    -   [スティープネス](#スティープネス)
     -   [ブートストラップ](#ブートストラップ)
     -   [ジャックナイフ](#ジャックナイフ)
     -   [プロファイル尤度](#プロファイル尤度)
     -   [パラメータ間相関](#パラメータ間相関)
-    -   [スティープネス](#スティープネス)
 -   [レジームありの再生産関係](#レジームありの再生産関係)
     -   [再生産関係の推定](#再生産関係の推定-1)
     -   [結果の出力と図示](#結果の出力と図示-1)
     -   [推定値の収束の有無や最適解に達しているかをチェック](#推定値の収束の有無や最適解に達しているかをチェック-1)
     -   [残差の分布のチェック](#残差の分布のチェック-1)
     -   [残差の自己相関のチェック](#残差の自己相関のチェック-1)
+    -   [スティープネス](#スティープネス-1)
     -   [ブートストラップ](#ブートストラップ-1)
     -   [ジャックナイフ](#ジャックナイフ-1)
     -   [プロファイル尤度](#プロファイル尤度-1)
     -   [パラメータ間相関](#パラメータ間相関-1)
-    -   [スティープネス](#スティープネス-1)
 -   [複数の再生産関係についてまとめてモデル診断](#複数の再生産関係についてまとめてモデル診断)
 
 再生産関係の診断の手順を紹介します  
@@ -57,6 +57,7 @@ SRdata <- get.SRdata(res_vpa)
 ### 再生産関係の推定
 
 ここではHS再生産関係の①L2で自己相関ナシ、②L1で自己相関あり、③L1で自己相関を外側推定、④L2で自己相関を内側推定の4つのモデルを検討します
+※スティープネスを算出する場合は[後述](#スティープネス)のように引数にbio_parをいれてください
 
 ``` r
 resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0)
@@ -226,6 +227,25 @@ autocor.plot(resL1outer, output = TRUE, filename = "devianceAR")
 autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 ```
 
+### スティープネス
+
+-   SR=BH,RIにおいて、F=0の時の初期資源量から理論上求められる加入量R0に対する、0.2B0の時の加入量Rの比であるスティープネスhが計算されます。
+-   SR=BHでは　h = (a 0.2B0 / (1 + b 0.2B0) ) / R0 = a 0.2SPR0/( (1 + b 0.2B0))　となります。
+-   SR=RIでは　h = a 0.2B0 exp (-b 0.2B0) / R0 = a 0.2SPR0 exp (-b 0.2B0)　となります。
+-   スティープネスは再生産モデルの密度補償効果の程度を示します。0.2から1の間の値を取り、0.2の時は密度補償効果がないことを、1の時は親魚量に関わらず一定の加入量が得られることを意味します。
+-   また、SR=HSのときはPunt et al. (2014)[https://doi.org/10.1093/icesjms/fst162]に従い、　h= 1 - b/B0　と定義します。
+-   derive_biopar関数を用いてbio_parオブジェクトを作成します。ここではres_vpaに収められている入力の最終年をつかいます。
+
+```{r,warning=FALSE}
+year <- as.character(max(res_vpa$input$rec.year))
+bio_par <- derive_biopar(res_vpa,derive_year=year)
+resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0, bio_par=bio_par)
+resL2$steepness$h
+[1] 0.8951634
+```
+
+-   スティープネスの値から十分な密度補償効果があると考えられる。
+
 ### ブートストラップ
 
 -   `boot.SR`には3種類のブートストラップ方法を実装しており、うち2つが残差のブートストラップで、残り一つがデータのブートストラップです。残差ブートストラップには、パラメトリックとノンパラメトリックの2つあります
@@ -233,10 +253,14 @@ autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 -   残差のパラメトリックブートストラップは`method="p"`で実行可能で、図のプロットには`bootSR.plot`を使用する  
 -   ここでは100回でやっていますが、最終的に使用する予定の再生産関係には数を増やしたほうがよいと思われます（500回とか1000回）
 -   自己相関を推定していない場合は最後のrhoの図は表示されません
+-   fit.SRの引数にbio_parを入れてスティープネスを計算した場合、SB0、R0、B0、hの図も出力されます
+-   図の出力bootSR.plotのオプションoutput=Tとすると、各パラメータのヒストグラムが出力されます
+-   図の出力bootSR.plotのオプションggplt=Tとすると、ヒストグラムはggplotで描画されます
 
 ``` r
 boot.res1 = boot.SR(resL1outer, n = 100, method = "p")
 bootSR.plot(boot.res1)
+bootSR.plot(boot.res1,output=T,ggplt=T)
 ```
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot1-1.png)![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/boot1-2.png)
@@ -322,23 +346,6 @@ res_corSR$cor[1,2]
 ```
 
 -   相関係数の値は小さく、パラメータa,bは関連は小さい。
-
-### スティープネス
-
--   SR=BH,RIにおいて、F=0の時の初期資源量から理論上求められる加入量R0に対する、0.2B0の時の加入量Rの比であるスティープネスhが計算されます。
--   SR=BHでは　h = (a 0.2B0 / (1 + b 0.2B0) ) / R0 = a 0.2SPR0/( (1 + b 0.2B0))　となります。
--   SR=RIでは　h = a 0.2B0 exp (-b 0.2B0) / R0 = a 0.2SPR0 exp (-b 0.2B0)　となります。
--   スティープネスは再生産モデルの密度補償効果の程度を示します。0.2から1の間の値を取り、0.2の時は密度補償効果がないことを、1の時は親魚量に関わらず一定の加入量が得られることを意味します。
--   また、SR=HSのときはPunt et al. (2014)[https://doi.org/10.1093/icesjms/fst162]に従い、　h= 1 - b/B0　と定義します。
-
-```{r,warning=FALSE}
-year <- as.character(max(res_vpa$input$rec.year))
-res_steepness <- calc_steepness(SR=resL2$input$SR,rec_pars=resL2$pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
-res_steepness$h
-[1] 0.8951634
-```
-
--   スティープネスの値から十分な密度補償効果があると考えられる。
 
 ### 
 
@@ -551,6 +558,27 @@ autocor.plot(resR1)
 
 ![](Diagnostics-for-Stock-Recruitment-Relationships_files/figure-markdown_github/resid_AR2_regime-1.png)
 
+### スティープネス
+
+-   レジームがある場合、レジームごとに計算します。
+-   fit.SRregime関数の引数にbio_parオブジェクトを代入します。
+
+```{r,warning=FALSE}
+year <- as.character(max(res_vpa$input$rec.year))
+# 一つ目のレジーム
+reg1_pars <-as.data.frame(cbind(resR1$pars$a[1],resR1$pars$b[1]))
+names(reg1_pars) <- c("a","b")
+res_steepness_reg1 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg1_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
+res_steepness_reg1$h
+[1] 0.9084309
+# 二つ目のレジーム
+reg2_pars <-as.data.frame(cbind(resR1$pars$a[2],resR1$pars$b[2]))
+names(reg2_pars) <- c("a","b")
+res_steepness_reg2 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg2_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
+res_steepness_reg2$h
+[1] 0.8813181
+```
+
 ### ブートストラップ
 
 -   `fit.SRregime`でも`boot.SR`を使って`fit.SR`と同様に、①残差のパラメトリックブートストラップ、②残差のノンパラメトリックブートストラップ、③データのブートストラップを行うことができます  
@@ -616,27 +644,6 @@ res_corSR_R1$cor[2,4]
 [1] -0.5632788
 ```
 -   どちらのレジームにおいてもパラメータ間に負の相関関係がみられる。
-
-### スティープネス
-
--   レジームがある場合、レジームごとに計算します。
--   パラメータセットをレジームごとに用意し、calc_steepness関数の引数に入れます。
-
-```{r,warning=FALSE}
-year <- as.character(max(res_vpa$input$rec.year))
-# 一つ目のレジーム
-reg1_pars <-as.data.frame(cbind(resR1$pars$a[1],resR1$pars$b[1]))
-names(reg1_pars) <- c("a","b")
-res_steepness_reg1 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg1_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
-res_steepness_reg1$h
-[1] 0.9084309
-# 二つ目のレジーム
-reg2_pars <-as.data.frame(cbind(resR1$pars$a[2],resR1$pars$b[2]))
-names(reg2_pars) <- c("a","b")
-res_steepness_reg2 <- calc_steepness(SR=resR1$input$SR,rec_pars=reg2_pars,M=res_vpa$input$dat$M[,year],waa=res_vpa$input$dat$waa[,year],maa=res_vpa$input$dat$maa[,year])
-res_steepness_reg2$h
-[1] 0.8813181
-```
 
 
 複数の再生産関係についてまとめてモデル診断
