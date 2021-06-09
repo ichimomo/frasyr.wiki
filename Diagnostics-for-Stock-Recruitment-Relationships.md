@@ -255,7 +255,7 @@ resL2$steepness$h
 -   自己相関を推定していない場合は最後のrhoの図は表示されません
 -   fit.SRの引数にbio_parを入れてスティープネスを計算した場合、SB0、R0、B0、hの図も出力されます
 -   図の出力bootSR.plotのオプションoutput=Tとすると、各パラメータのヒストグラムが出力されます
--   図の出力bootSR.plotのオプションggplt=Tとすると、ヒストグラムはggplotで描画されます
+-   図の出力bootSR.plotのオプションggplt=Tとすると、ヒストグラムはggplotで描画されます(output=Tの時のみ有効)
 
 ``` r
 boot.res1 = boot.SR(resL1outer, n = 100, method = "p")
