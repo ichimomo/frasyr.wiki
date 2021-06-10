@@ -54,16 +54,25 @@ SRdata <- get.SRdata(res_vpa)
 
 まず、レジームを考慮しない通常の再生産関係についての診断について説明します
 
+### 生物パラメータオブジェクトの作成
+- 再生産関係の推定をするfit.SR関数にある引数bio_parに生物パラメータをいれるため、まずderive_biopar関数でbio_parオブジェクトを作成します
+- これは後述のスティープネスを算出するために必須です
+- ここではres_vpaに収められている入力の最終年をつかいます
+
+``` r
+h_year <- max(res_vpa$input$rec.year)
+bio_par <- derive_biopar(res_vpa,derive_year=h_year)
+```
+
 ### 再生産関係の推定
 
 ここではHS再生産関係の①L2で自己相関ナシ、②L1で自己相関あり、③L1で自己相関を外側推定、④L2で自己相関を内側推定の4つのモデルを検討します
-※スティープネスを算出する場合は[後述](#スティープネス)のように引数にbio_parをいれてください
 
 ``` r
-resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0)
-resL1 = fit.SR(SRdata, SR = "HS", method = "L1", out.AR = FALSE, AR = 0)
-resL1outer = fit.SR(SRdata, SR = "HS", method = "L1", out.AR = TRUE, AR = 1)
-resL2inner = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 1)
+resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0, bio_par=bio_par)
+resL1 = fit.SR(SRdata, SR = "HS", method = "L1", out.AR = FALSE, AR = 0, bio_par=bio_par)
+resL1outer = fit.SR(SRdata, SR = "HS", method = "L1", out.AR = TRUE, AR = 1, bio_par=bio_par)
+resL2inner = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 1, bio_par=bio_par)
 ```
 
 ### 結果の出力と図示
@@ -234,12 +243,10 @@ autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 -   SR=RIでは　h = a 0.2B0 exp (-b 0.2B0) / R0 = a 0.2SPR0 exp (-b 0.2B0)　となります
 -   スティープネスは再生産モデルの密度補償効果の程度を示します。0.2から1の間の値を取り、0.2の時は密度補償効果がないことを、1の時は親魚量に関わらず一定の加入量が得られることを意味します
 -   また、SR=HSのときはPunt et al. (2014)[https://doi.org/10.1093/icesjms/fst162]に従い、　h= 1 - b/B0　と定義します
--   derive_biopar関数を用いてbio_parオブジェクトを作成します。ここではres_vpaに収められている入力の最終年をつかいます
+-   derive_biopar関数で作成したbio_parオブジェクトをfit.SR関数の引数に入れてあれば、fit.SR関数の戻り値オブジェクトに格納されています
 
 ```{r,warning=FALSE}
-h_year <- max(res_vpa$input$rec.year)
-bio_par <- derive_biopar(res_vpa,derive_year=h_year)
-resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0, bio_par=bio_par)
+#resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0, bio_par=bio_par)
 resL2$steepness$h
 [1] 0.8951634
 ```
@@ -357,6 +364,16 @@ res_corSR$cor[1,2]
 
 次に、レジームで再生産関係を分けて推定した場合について説明します
 
+### 生物パラメータオブジェクトの作成
+- 再生産関係の推定をするfit.SR関数にある引数bio_parに生物パラメータをいれるため、まずderive_biopar関数でbio_parオブジェクトを作成します
+- レジームごとに生物パラメータを設定することは未実装です
+- ここではres_vpaに収められている入力の最終年をつかいます
+
+``` r
+h_year <- max(res_vpa$input$rec.year)
+bio_par<-derive_biopar(res_vpa,derive_year=h_year)
+```
+
 ### 再生産関係の推定
 
 -   推定には`fit.SRregime`を使います。ここではHS,
@@ -370,9 +387,9 @@ res_corSR$cor[1,2]
 
 ``` r
 resR1 <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a", 
-    "b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1))
+    "b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1), bio_par=bio_par)
 resR2 <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a", 
-    "b", "sd")[2:3], use.fit.SR = TRUE, regime.key = c(0, 1))
+    "b", "sd")[2:3], use.fit.SR = TRUE, regime.key = c(0, 1), bio_par=bio_par)
 c(resL2$AICc, resL1$AICc, resL2inner$AICc, resR1$AICc, resR2$AICc)
 ```
 
@@ -564,13 +581,10 @@ autocor.plot(resR1)
 ### スティープネス
 
 -   レジームがある場合、レジームごとに計算します
--   fit.SRregime関数の引数にbio_parオブジェクトを代入します
--   レジームごとに結果が返されます
+-   fit.SRregime関数の引数にbio_parオブジェクトを代入してあればレジームごとに結果が返されます
 
 ```{r,warning=FALSE}
-h_year <- max(res_vpa$input$rec.year)
-bio_par<-derive_biopar(res_vpa,derive_year=h_year)
-resRegime <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a","b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1),bio_par = bio_par)
+#resRegime <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a","b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1),bio_par = bio_par)
 resRegime$steepness
       SPR0      SB0       R0       B0         h regime
 1 330.4307 551534.5 1669.138 668919.2 0.9084309      0
