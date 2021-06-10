@@ -46,8 +46,16 @@ vpaデータの読み込み
 ``` r
 library(stringr)
 data(res_vpa)
-SRdata <- get.SRdata(res_vpa)
 ```
+
+SRデータ(SSB,R,year,weight.year)の作成
+
+``` r
+SRdata <- get.SRdata(res_vpa,weight.year=0)
+```
+- weight.yearでres_vpaオブジェクトから再生産関係を推定するのに使う期間を指定します
+- これを0とすると、res_vpaオブジェクトにある全ての期間を利用して再生産関係を推定します
+
 
 通常の再生産関係（レジームなし）
 --------------------------------
