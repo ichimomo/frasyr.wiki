@@ -48,7 +48,7 @@ library(stringr)
 data(res_vpa)
 ```
 
-SRデータ(SSB,R,year,weight.year)の作成
+SRデータ(year,SSB,R,weight)の作成
 
 ``` r
 SRdata <- get.SRdata(res_vpa,weight.year=0)
