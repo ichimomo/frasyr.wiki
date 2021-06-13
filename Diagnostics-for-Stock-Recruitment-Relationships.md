@@ -252,11 +252,12 @@ autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 -   スティープネスは再生産モデルの密度補償効果の程度を示します。0.2から1の間の値を取り、0.2の時は密度補償効果がないことを、1の時は親魚量に関わらず一定の加入量が得られることを意味します
 -   また、SR=HSのときはPunt et al. (2014)[https://doi.org/10.1093/icesjms/fst162]に従い、　h= 1 - b/B0　と定義します
 -   derive_biopar関数で作成したbio_parオブジェクトをfit.SR関数の引数に入れてあれば、fit.SR関数の戻り値オブジェクトに格納されています
+-   スティープネスhのみならず、SPR0、SB0、R0、B0も出力できます
 
 ```{r,warning=FALSE}
-#resL2 = fit.SR(SRdata, SR = "HS", method = "L2", out.AR = FALSE, AR = 0, bio_par=bio_par)
 resL2$steepness$h
 [1] 0.8951634
+resL2$steepness
 ```
 
 -   スティープネスの値から十分な密度補償効果があると考えられる
@@ -592,8 +593,7 @@ autocor.plot(resR1)
 -   fit.SRregime関数の引数にbio_parオブジェクトを代入してあればレジームごとに結果が返されます
 
 ```{r,warning=FALSE}
-#resRegime <- fit.SRregime(SRdata, SR = "HS", method = "L1", regime.year = c(2005), regime.par = c("a","b", "sd")[1:3], use.fit.SR = TRUE, regime.key = c(0, 1),bio_par = bio_par)
-resRegime$steepness
+resR1$steepness
       SPR0      SB0       R0       B0         h regime
 1 330.4307 551534.5 1669.138 668919.2 0.9084309      0
 2 330.4307 363708.0 1100.709 441117.0 0.8813181      1
