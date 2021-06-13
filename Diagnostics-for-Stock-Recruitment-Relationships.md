@@ -258,6 +258,8 @@ autocor.plot(resL1outer, use.resid = 2, output = TRUE, filename = "residAR")
 resL2$steepness$h
 [1] 0.8951634
 resL2$steepness
+      SPR0      SB0       R0       B0         h
+1 330.4307 491083.1 1486.191 595601.7 0.8951634
 ```
 
 -   スティープネスの値から十分な密度補償効果があると考えられる
