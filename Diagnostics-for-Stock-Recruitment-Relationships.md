@@ -358,7 +358,6 @@ prof1 = prof.likSR(resL2inner, output = TRUE)
 -   パラメータa, b間の相関が強いと推定が不安定になっている可能性があります
 -   check.SRfitで収束が安定しなかったり、尤度プロファイルを出力した時に推定値が山の頂点になっていない場合に相関をチェックしてください
 -   SR関係をプロットして、原点からmax(SSB)まで直線的な関係があると不安定な傾向があります
--    **※このチェックは必須ではないです**
 
 ```{r,warning=FALSE}
 res_corSR <- corSR(resSR=resL1)
