@@ -570,13 +570,25 @@ outer_R0$AICc
 もしどうしてもレジームありで自己相関を内部推定したい場合には、`fit.SR`の引数の`w`を使用することで、レジームを完全に分けての推定はできます
 
 ``` r
-w = as.numeric(!(SRdata$year %in% 1976:1987))
-resR3 <- fit.SR(SRdata, SR = "HS", method = "L2", AR = 1, out.AR = FALSE, w = w)
+regime.year = c(2005)
+#regime0を取り出したい場合
+SRdata_regime0 <- SRdata
+SRdata_regime0$weight[which(SRdata$year<regime.year)] <-0
+SRdata_regime0$weight <- as.numeric(!SRdata_regime0$weight)
+resR3 <- fit.SR(SRdata_regime0, SR = "HS", method = "L2", AR = 1, out.AR = FALSE,bio_par = bio_par)
 resR3$pars
 ```
-
-               a        b        sd       rho
-    1 0.02953365 47322.39 0.2577441 0.1068873
+           a        b        sd          rho
+1 0.03319003 45739.53 0.2633107 1.787965e-07
+``` r
+#regime1を取り出したい場合
+SRdata_regime1 <- SRdata
+SRdata_regime1$weight[which(SRdata$year<regime.year)] <-0
+resR3_1 <- fit.SR(SRdata_regime1, SR = "HS", method = "L2", AR = 1, out.AR = FALSE,bio_par = bio_par)
+resR3_1$pars
+```
+          a        b       sd         rho
+1 0.0253031 53370.62 0.176863 1.18056e-08
 
 自己相関に関するプロットは`autocor.plot`で出力されますが、標準偏差が年代によって変わっているので標準化残差を使っています
 
