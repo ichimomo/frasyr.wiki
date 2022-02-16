@@ -11,6 +11,7 @@
 - frasyrの対応するバージョンをインストールし（install_github("ichimomo/frasyr@dev")）たRでfraysr_toolのmasterが問題なく動くかどうかをテスト
 
 # minor updateの場合（最低限のコマンド）
-- DESCRIPTIONのバージョン番号を変更、チェック（devtools::check()）、devにコミット（commit to dev）
-- git tag -a "v2.2.0.XX" -m "Routine update" (下1桁だけ単純に数字をあげていく) & git push origin tagname
+タグ付けをしていくのが重要なので，思いついたときにどんどんタグづけしていくことにする．単純更新の場合は，一番下の数字だけ単純に足していけばよい
+- バージョンをv2.2.0.01　から　v2.2.0.02　にあげる場合；DESCRIPTIONのバージョン番号v2.2.0.02に変更、チェック（devtools::check()）、devにDESCRIPTIONなどをコミット（commit to dev）
+- gitでのタグづけ；git tag -a "v2.2.0.02" -m "Routine update"  & git push origin v2.2.0.02
 - github上でtagとreleaseを関連づけ（メモなし）
