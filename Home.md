@@ -12,5 +12,6 @@
 最新の記事リストは [GitHub Pages](https://ichimomo.github.io/frasyr/articles/)をご覧ください
 
 # 開発者向け情報
+- [ローカル開発環境の構築](https://github.com/ichimomo/frasyr/wiki/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)
 - [開発ワークフロー](https://github.com/ichimomo/frasyr/wiki/Development-Policy)
 
