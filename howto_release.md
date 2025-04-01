@@ -1,5 +1,3 @@
-**1週間に一度、定期的にタグづけ（＆release）する方針とする**
-
 # major updateの場合
 - DESCRIPTIONのバージョン番号を変更 & devtools::check() & commit to dev
 - 関連するREADMEの編集（frasyr, frasyr_tool, main）
